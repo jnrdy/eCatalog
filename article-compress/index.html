@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCatalog Article WebP Compressor by Tomski</title>
+    <link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNFv-XFTDd2sLQfC9OIlPThq9OzhL3RZj2uQ&s"
+        type="image/png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #333;
+            background-color: #fff;
+            line-height: 1.5;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        h4 {
+            margin-top: 0;
+            color: #555;
+            font-weight: normal;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background-color: #d91e18;
+            color: white;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #ba1b14;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .action-button {
+            padding: 8px 14px;
+            background-color: #007bff;
+            color: white;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action-button:hover:not(:disabled) {
+            background-color: #0056b3;
+        }
+
+        .secondary-button {
+            padding: 6px 12px;
+            background-color: #f2f2f2;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .secondary-button:hover {
+            background-color: #e4e4e4;
+        }
+
+        .secondary-button.active {
+            background-color: #d91e18;
+            color: white;
+            border-color: #d91e18;
+        }
+
+        .result-container {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .result-item {
+            margin-bottom: 10px;
+        }
+
+        .rules-note {
+            margin: 10px 0 18px 0;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            font-size: 14px;
+        }
+
+        .dropzone {
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+
+        .dropzone:hover,
+        .dropzone.dragover {
+            border-color: #d91e18;
+            background-color: #fff5f5;
+        }
+
+        .dropzone.compact {
+            padding: 14px 16px;
+        }
+
+        .dropzone-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .dropzone-sub {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        #warningMessage {
+            color: #d91e18;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #successMessage {
+            color: #15803d;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            background-color: #fff;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .workspace {
+            display: none;
+            grid-template-columns: 360px 1fr;
+            gap: 20px;
+            align-items: start;
+            margin-top: 15px;
+        }
+
+        .workspace.visible {
+            display: grid;
+        }
+
+        @media (max-width: 900px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .slider-row {
+            margin-bottom: 15px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: #d91e18;
+        }
+
+        .preset-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .queue-bar {
+            display: none;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .queue-bar.visible {
+            display: flex;
+        }
+
+        .queue-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fff;
+            cursor: pointer;
+            max-width: 260px;
+        }
+
+        .queue-item.active {
+            border-color: #d91e18;
+            background-color: #fff5f5;
+        }
+
+        .queue-item img {
+            width: 34px;
+            height: 34px;
+            object-fit: cover;
+            border-radius: 3px;
+            border: 1px solid #ddd;
+            flex-shrink: 0;
+        }
+
+        .queue-meta {
+            overflow: hidden;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .queue-remove {
+            padding: 2px 6px;
+            background-color: transparent;
+            color: #888;
+            border: 0;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .queue-remove:hover {
+            background-color: #d91e18;
+            color: #fff;
+        }
+
+        .queue-name {
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .queue-size {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .queue-size.ok {
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .queue-size.over {
+            color: #d91e18;
+            font-weight: bold;
+        }
+
+        /* Preview */
+        .preview-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .preview-stage {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            min-height: 340px;
+            max-height: 70vh;
+            overflow: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            background-color: #fff;
+            background-image:
+                linear-gradient(45deg, #f0f0f0 25%, transparent 25%),
+                linear-gradient(-45deg, #f0f0f0 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #f0f0f0 75%),
+                linear-gradient(-45deg, transparent 75%, #f0f0f0 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        .compare-wrap {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
+            user-select: none;
+            line-height: 0;
+        }
+
+        .compare-wrap img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .compare-wrap.zoom-100 img {
+            max-width: none;
+        }
+
+        .compare-original {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .compare-original img {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+        }
+
+        .compare-divider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #d91e18;
+            box-shadow: 0 0 0 1px #fff;
+            cursor: ew-resize;
+            z-index: 5;
+        }
+
+        .compare-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #d91e18;
+            border: 2px solid #fff;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .compare-label {
+            position: absolute;
+            top: 8px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 12px;
+            font-weight: bold;
+            line-height: 1.2;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .compare-label.left { left: 8px; }
+        .compare-label.right { right: 8px; }
+
+        .side-by-side {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+        }
+
+        @media (max-width: 700px) {
+            .side-by-side {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sbs-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            background: #fff;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .sbs-card span {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .sbs-card img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .single-preview img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .single-preview.zoom-100 img {
+            max-width: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>eCatalog Article WebP Compressor 🖼️</h1>
+        <h4>by Thomas | eCatalog Tools | Version 1</h4>
+
+        <div class="rules-note">
+            <strong>Aturan Compress Artikel:</strong> Output format otomatis <strong>WebP</strong>, dimensi maksimal
+            <strong>Width 1000px</strong> (height menyesuaikan rasio), dan target ukuran file wajib <strong>&lt; 100 KB</strong>.
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0">
+            <div class="dropzone-title">Klik untuk pilih gambar, Drop di sini, atau Paste (Ctrl+V)</div>
+            <div class="dropzone-sub">Support JPG, PNG, WebP, GIF, BMP, AVIF, SVG (bisa pilih lebih dari 1 gambar).</div>
+            <input id="fileInput" type="file" accept="image/*" multiple class="hidden">
+        </div>
+
+        <div id="queueBar" class="queue-bar"></div>
+
+        <div id="workspace" class="workspace">
+            <!-- Left Panel -->
+            <div class="result-container" style="margin-top: 0;">
+                <h2 style="margin-top: 0;">Compression Settings</h2>
+
+                <div class="slider-row">
+                    <div class="slider-header">
+                        <label for="qualitySlider" style="margin-bottom: 0;">WebP Quality:</label>
+                        <strong id="qualityVal">82%</strong>
+                    </div>
+                    <input id="qualitySlider" type="range" min="1" max="100" value="82">
+                    <div class="preset-row">
+                        <button type="button" class="secondary-button" data-q="50">50%</button>
+                        <button type="button" class="secondary-button" data-q="75">75%</button>
+                        <button type="button" class="secondary-button" data-q="85">85%</button>
+                        <button type="button" class="action-button" id="autoFitBtn">Auto &lt; 100 KB</button>
+                    </div>
+                </div>
+
+                <label for="filenameInput">Output Filename (.webp):</label>
+                <input type="text" id="filenameInput" placeholder="artikel-gambar.webp">
+
+                <div id="statusMessage"></div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Original</th>
+                            <th>Output WebP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>File Size</strong></td>
+                            <td id="origSize">-</td>
+                            <td id="outSize">-</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dimensions</strong></td>
+                            <td id="origDims">-</td>
+                            <td id="outDims">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="button-row" style="margin-top: 15px;">
+                    <button type="button" id="downloadBtn">Download WebP</button>
+                    <button type="button" id="downloadAllBtn" class="action-button hidden">Download All ZIP (<span id="queueCount">0</span>)</button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Preview -->
+            <div class="result-container" style="margin-top: 0;">
+                <div class="preview-toolbar">
+                    <div class="toolbar-group" id="viewModeGroup">
+                        <button type="button" class="secondary-button active" data-mode="split">Split Compare</button>
+                        <button type="button" class="secondary-button" data-mode="after">Hasil WebP</button>
+                        <button type="button" class="secondary-button" data-mode="sbs">Side-by-Side</button>
+                    </div>
+                    <div class="toolbar-group" id="zoomGroup">
+                        <button type="button" class="secondary-button active" data-zoom="fit">Fit</button>
+                        <button type="button" class="secondary-button" data-zoom="100">100% Pixel</button>
+                    </div>
+                </div>
+
+                <div id="previewStage" class="preview-stage">
+                    <!-- Split Compare -->
+                    <div id="splitView" class="compare-wrap">
+                        <img id="splitAfterImg" alt="Hasil WebP">
+                        <div id="splitBeforeClip" class="compare-original" style="clip-path: inset(0 50% 0 0);">
+                            <img id="splitBeforeImg" alt="Original">
+                        </div>
+                        <div id="splitDivider" class="compare-divider" style="left: 50%;">
+                            <div class="compare-handle">↔</div>
+                        </div>
+                        <span class="compare-label left">Original</span>
+                        <span class="compare-label right">WebP</span>
+                    </div>
+
+                    <!-- After Only -->
+                    <div id="afterView" class="single-preview hidden">
+                        <img id="afterOnlyImg" alt="Hasil WebP">
+                    </div>
+
+                    <!-- Side by Side -->
+                    <div id="sbsView" class="side-by-side hidden">
+                        <div class="sbs-card">
+                            <span>Original (<span id="sbsOrigInfo"></span>)</span>
+                            <img id="sbsBeforeImg" alt="Original">
+                        </div>
+                        <div class="sbs-card">
+                            <span>WebP (<span id="sbsAfterInfo"></span>)</span>
+                            <img id="sbsAfterImg" alt="Hasil WebP">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const MAX_WIDTH = 1000;
+            const TARGET_BYTES = 100 * 1024;      // 100 KB
+            const AUTO_TARGET_BYTES = 98 * 1024;  // 98 KB margin aman
+
+            const state = {
+                items: [],
+                activeIndex: -1,
+                viewMode: 'split',
+                zoom: 'fit',
+                renderToken: 0,
+            };
+
+            const el = {
+                dropzone: document.getElementById('dropzone'),
+                fileInput: document.getElementById('fileInput'),
+                queueBar: document.getElementById('queueBar'),
+                workspace: document.getElementById('workspace'),
+                statusMessage: document.getElementById('statusMessage'),
+                autoFitBtn: document.getElementById('autoFitBtn'),
+                origSize: document.getElementById('origSize'),
+                origDims: document.getElementById('origDims'),
+                outSize: document.getElementById('outSize'),
+                outDims: document.getElementById('outDims'),
+                qualitySlider: document.getElementById('qualitySlider'),
+                qualityVal: document.getElementById('qualityVal'),
+                filenameInput: document.getElementById('filenameInput'),
+                downloadBtn: document.getElementById('downloadBtn'),
+                downloadAllBtn: document.getElementById('downloadAllBtn'),
+                queueCount: document.getElementById('queueCount'),
+                viewModeGroup: document.getElementById('viewModeGroup'),
+                zoomGroup: document.getElementById('zoomGroup'),
+                splitView: document.getElementById('splitView'),
+                splitAfterImg: document.getElementById('splitAfterImg'),
+                splitBeforeImg: document.getElementById('splitBeforeImg'),
+                splitBeforeClip: document.getElementById('splitBeforeClip'),
+                splitDivider: document.getElementById('splitDivider'),
+                afterView: document.getElementById('afterView'),
+                afterOnlyImg: document.getElementById('afterOnlyImg'),
+                sbsView: document.getElementById('sbsView'),
+                sbsBeforeImg: document.getElementById('sbsBeforeImg'),
+                sbsAfterImg: document.getElementById('sbsAfterImg'),
+                sbsOrigInfo: document.getElementById('sbsOrigInfo'),
+                sbsAfterInfo: document.getElementById('sbsAfterInfo'),
+            };
+
+            function formatBytes(bytes) {
+                if (bytes < 1024) return `${bytes} B`;
+                const kb = bytes / 1024;
+                if (kb < 1024) return `${kb.toFixed(1)} KB`;
+                return `${(kb / 1024).toFixed(2)} MB`;
+            }
+
+            function toWebpFilename(name) {
+                const base = name.replace(/\.[^/.]+$/, '');
+                return `${base || 'image'}.webp`;
+            }
+
+            function loadImageFromFile(file) {
+                return new Promise((resolve, reject) => {
+                    const url = URL.createObjectURL(file);
+                    const img = new Image();
+                    img.onload = () => resolve({ img, url });
+                    img.onerror = () => {
+                        URL.revokeObjectURL(url);
+                        reject(new Error(`Gagal membaca gambar: ${file.name}`));
+                    };
+                    img.src = url;
+                });
+            }
+
+            function createResizedCanvas(img) {
+                const origW = img.naturalWidth || img.width;
+                const origH = img.naturalHeight || img.height;
+                const targetW = origW > MAX_WIDTH ? MAX_WIDTH : origW;
+                const targetH = Math.max(1, Math.round((origH * targetW) / origW));
+
+                const canvas = document.createElement('canvas');
+                canvas.width = targetW;
+                canvas.height = targetH;
+                const ctx = canvas.getContext('2d');
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                return { canvas, origW, origH, targetW, targetH };
+            }
+
+            function encodeWebp(canvas, qualityPercent) {
+                const q = Math.min(1, Math.max(0.01, qualityPercent / 100));
+                return new Promise((resolve) => {
+                    canvas.toBlob((blob) => resolve(blob), 'image/webp', q);
+                });
+            }
+
+            async function findAutoQuality(canvas) {
+                const initialBlob = await encodeWebp(canvas, 82);
+                if (initialBlob && initialBlob.size <= AUTO_TARGET_BYTES) {
+                    return { quality: 82, blob: initialBlob };
+                }
+
+                let low = 1;
+                let high = 81;
+                let bestQuality = 1;
+                let bestBlob = await encodeWebp(canvas, 1);
+
+                while (low <= high) {
+                    const mid = Math.floor((low + high) / 2);
+                    const blob = await encodeWebp(canvas, mid);
+                    if (blob && blob.size <= AUTO_TARGET_BYTES) {
+                        bestQuality = mid;
+                        bestBlob = blob;
+                        low = mid + 1;
+                    } else {
+                        high = mid - 1;
+                    }
+                }
+
+                return { quality: bestQuality, blob: bestBlob };
+            }
+
+            async function handleFiles(fileList) {
+                const files = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+                if (!files.length) return;
+
+                const firstNewIndex = state.items.length;
+
+                for (const file of files) {
+                    try {
+                        const { img, url } = await loadImageFromFile(file);
+                        const { canvas, origW, origH, targetW, targetH } = createResizedCanvas(img);
+                        const { quality, blob } = await findAutoQuality(canvas);
+                        const outUrl = URL.createObjectURL(blob);
+
+                        state.items.push({
+                            file,
+                            origUrl: url,
+                            origW,
+                            origH,
+                            origSize: file.size,
+                            canvas,
+                            targetW,
+                            targetH,
+                            quality,
+                            outBlob: blob,
+                            outUrl,
+                            outName: toWebpFilename(file.name),
+                        });
+                    } catch (err) {
+                        console.error(err);
+                    }
+                }
+
+                if (state.items.length > 0) {
+                    el.dropzone.classList.add('compact');
+                    el.workspace.classList.add('visible');
+                    selectItem(firstNewIndex < state.items.length ? firstNewIndex : state.items.length - 1);
+                    renderQueue();
+                }
+            }
+
+            function renderQueue() {
+                const hasItems = state.items.length > 0;
+                const showDownloadAll = state.items.length > 1;
+                el.queueBar.classList.toggle('visible', hasItems);
+                el.downloadAllBtn.classList.toggle('hidden', !showDownloadAll);
+                el.queueCount.textContent = state.items.length;
+
+                if (!hasItems) {
+                    el.queueBar.innerHTML = '';
+                    return;
+                }
+
+                el.queueBar.innerHTML = '';
+                state.items.forEach((item, idx) => {
+                    const div = document.createElement('div');
+                    div.className = `queue-item ${idx === state.activeIndex ? 'active' : ''}`;
+                    const isOk = item.outBlob.size < TARGET_BYTES;
+
+                    const thumb = document.createElement('img');
+                    thumb.src = item.outUrl;
+                    thumb.alt = '';
+
+                    const meta = document.createElement('div');
+                    meta.className = 'queue-meta';
+
+                    const nameEl = document.createElement('div');
+                    nameEl.className = 'queue-name';
+                    nameEl.textContent = item.outName;
+
+                    const sizeEl = document.createElement('div');
+                    sizeEl.className = `queue-size ${isOk ? 'ok' : 'over'}`;
+                    sizeEl.textContent = `${formatBytes(item.outBlob.size)} (${item.quality}%)`;
+
+                    meta.appendChild(nameEl);
+                    meta.appendChild(sizeEl);
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
+                    removeBtn.className = 'queue-remove';
+                    removeBtn.title = 'Hapus gambar ini';
+                    removeBtn.textContent = '×';
+                    removeBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        removeItem(idx);
+                    });
+
+                    div.appendChild(thumb);
+                    div.appendChild(meta);
+                    div.appendChild(removeBtn);
+                    div.addEventListener('click', () => selectItem(idx));
+                    el.queueBar.appendChild(div);
+                });
+            }
+
+            function removeItem(index) {
+                const item = state.items[index];
+                if (!item) return;
+
+                URL.revokeObjectURL(item.origUrl);
+                URL.revokeObjectURL(item.outUrl);
+                state.items.splice(index, 1);
+
+                if (state.items.length === 0) {
+                    state.activeIndex = -1;
+                    el.workspace.classList.remove('visible');
+                    el.dropzone.classList.remove('compact');
+                    renderQueue();
+                    return;
+                }
+
+                if (state.activeIndex === index) {
+                    const nextIndex = Math.min(index, state.items.length - 1);
+                    selectItem(nextIndex);
+                } else if (state.activeIndex > index) {
+                    state.activeIndex -= 1;
+                    renderQueue();
+                } else {
+                    renderQueue();
+                }
+            }
+
+            function selectItem(index) {
+                const item = state.items[index];
+                if (!item) return;
+                state.activeIndex = index;
+
+                el.qualitySlider.value = item.quality;
+                el.qualityVal.textContent = `${item.quality}%`;
+                el.filenameInput.value = item.outName;
+
+                updateStatsAndPreview(item);
+                renderQueue();
+            }
+
+            function updateStatsAndPreview(item) {
+                const outBytes = item.outBlob.size;
+                const savedPct = Math.round((1 - outBytes / item.origSize) * 100);
+                const savedText = savedPct >= 0 ? `-${savedPct}%` : `+${Math.abs(savedPct)}%`;
+
+                el.origSize.textContent = formatBytes(item.origSize);
+                el.origDims.textContent = `${item.origW} × ${item.origH} px`;
+
+                el.outSize.textContent = `${formatBytes(outBytes)} (${savedText})`;
+                el.outDims.textContent = `${item.targetW} × ${item.targetH} px`;
+
+                const isOk = outBytes < TARGET_BYTES;
+                el.statusMessage.innerHTML = isOk
+                    ? `<p id="successMessage">✓ File size aman: ${formatBytes(outBytes)} (&lt; 100 KB)</p>`
+                    : `<p id="warningMessage">⚠️ File size masih di atas 100 KB (${formatBytes(outBytes)}). Turunkan quality atau klik "Auto &lt; 100 KB".</p>`;
+
+                el.splitBeforeImg.src = item.origUrl;
+                el.splitAfterImg.src = item.outUrl;
+                el.afterOnlyImg.src = item.outUrl;
+                el.sbsBeforeImg.src = item.origUrl;
+                el.sbsAfterImg.src = item.outUrl;
+                el.sbsOrigInfo.textContent = `${item.origW}×${item.origH}, ${formatBytes(item.origSize)}`;
+                el.sbsAfterInfo.textContent = `${item.targetW}×${item.targetH}, ${formatBytes(outBytes)}`;
+            }
+
+            let sliderTimer = null;
+            async function recompressActive(quality) {
+                const item = state.items[state.activeIndex];
+                if (!item) return;
+
+                item.quality = quality;
+                el.qualityVal.textContent = `${quality}%`;
+
+                const token = ++state.renderToken;
+                const blob = await encodeWebp(item.canvas, quality);
+                if (token !== state.renderToken || !blob) return;
+
+                URL.revokeObjectURL(item.outUrl);
+                item.outBlob = blob;
+                item.outUrl = URL.createObjectURL(blob);
+
+                updateStatsAndPreview(item);
+                renderQueue();
+            }
+
+            async function autoFitActive() {
+                const item = state.items[state.activeIndex];
+                if (!item) return;
+
+                const { quality, blob } = await findAutoQuality(item.canvas);
+                URL.revokeObjectURL(item.outUrl);
+                item.quality = quality;
+                item.outBlob = blob;
+                item.outUrl = URL.createObjectURL(blob);
+
+                el.qualitySlider.value = quality;
+                el.qualityVal.textContent = `${quality}%`;
+                updateStatsAndPreview(item);
+                renderQueue();
+            }
+
+            function triggerDownload(url, filename) {
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+
+            // Pure JS ZIP Builder (Store method 0 — ideal for already-compressed WebP)
+            const CRC_TABLE = (() => {
+                const table = new Uint32Array(256);
+                for (let n = 0; n < 256; n++) {
+                    let c = n;
+                    for (let k = 0; k < 8; k++) {
+                        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+                    }
+                    table[n] = c >>> 0;
+                }
+                return table;
+            })();
+
+            function crc32(bytes) {
+                let crc = 0xffffffff;
+                for (let i = 0; i < bytes.length; i++) {
+                    crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+                }
+                return (crc ^ 0xffffffff) >>> 0;
+            }
+
+            async function buildZipBlob(items) {
+                const encoder = new TextEncoder();
+                const usedNames = new Map();
+                const localParts = [];
+                const centralParts = [];
+                let offset = 0;
+
+                const now = new Date();
+                const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((now.getSeconds() >> 1) & 0x1f);
+                const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
+
+                for (const item of items) {
+                    let name = item.outName || 'image.webp';
+                    if (usedNames.has(name)) {
+                        const count = usedNames.get(name) + 1;
+                        usedNames.set(name, count);
+                        const dotIdx = name.lastIndexOf('.');
+                        name = dotIdx > 0
+                            ? `${name.slice(0, dotIdx)} (${count})${name.slice(dotIdx)}`
+                            : `${name} (${count})`;
+                    } else {
+                        usedNames.set(name, 0);
+                    }
+
+                    const nameBytes = encoder.encode(name);
+                    const dataBytes = new Uint8Array(await item.outBlob.arrayBuffer());
+                    const crc = crc32(dataBytes);
+                    const size = dataBytes.length;
+
+                    // Local File Header (30 bytes + filename)
+                    const localHeader = new ArrayBuffer(30 + nameBytes.length);
+                    const lv = new DataView(localHeader);
+                    lv.setUint32(0, 0x04034b50, true);
+                    lv.setUint16(4, 20, true);
+                    lv.setUint16(6, 0x0800, true); // UTF-8
+                    lv.setUint16(8, 0, true);      // Store
+                    lv.setUint16(10, dosTime, true);
+                    lv.setUint16(12, dosDate, true);
+                    lv.setUint32(14, crc, true);
+                    lv.setUint32(18, size, true);
+                    lv.setUint32(22, size, true);
+                    lv.setUint16(26, nameBytes.length, true);
+                    lv.setUint16(28, 0, true);
+                    new Uint8Array(localHeader, 30).set(nameBytes);
+
+                    // Central Directory Header (46 bytes + filename)
+                    const centralHeader = new ArrayBuffer(46 + nameBytes.length);
+                    const cv = new DataView(centralHeader);
+                    cv.setUint32(0, 0x02014b50, true);
+                    cv.setUint16(4, 20, true);
+                    cv.setUint16(6, 20, true);
+                    cv.setUint16(8, 0x0800, true); // UTF-8
+                    cv.setUint16(10, 0, true);     // Store
+                    cv.setUint16(12, dosTime, true);
+                    cv.setUint16(14, dosDate, true);
+                    cv.setUint32(16, crc, true);
+                    cv.setUint32(20, size, true);
+                    cv.setUint32(24, size, true);
+                    cv.setUint16(28, nameBytes.length, true);
+                    cv.setUint16(30, 0, true);
+                    cv.setUint16(32, 0, true);
+                    cv.setUint16(34, 0, true);
+                    cv.setUint16(36, 0, true);
+                    cv.setUint32(38, 0, true);
+                    cv.setUint32(42, offset, true);
+                    new Uint8Array(centralHeader, 46).set(nameBytes);
+
+                    localParts.push(localHeader, dataBytes);
+                    centralParts.push(centralHeader);
+                    offset += localHeader.byteLength + size;
+                }
+
+                const centralSize = centralParts.reduce((sum, buf) => sum + buf.byteLength, 0);
+                const eocd = new ArrayBuffer(22);
+                const ev = new DataView(eocd);
+                ev.setUint32(0, 0x06054b50, true);
+                ev.setUint16(4, 0, true);
+                ev.setUint16(6, 0, true);
+                ev.setUint16(8, items.length, true);
+                ev.setUint16(10, items.length, true);
+                ev.setUint32(12, centralSize, true);
+                ev.setUint32(16, offset, true);
+                ev.setUint16(20, 0, true);
+
+                return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+            }
+
+            // Events: Dropzone & File Input
+            el.dropzone.addEventListener('click', () => el.fileInput.click());
+            el.dropzone.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    el.fileInput.click();
+                }
+            });
+
+            el.fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length) handleFiles(e.target.files);
+                e.target.value = '';
+            });
+
+            el.dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                el.dropzone.classList.add('dragover');
+            });
+
+            el.dropzone.addEventListener('dragleave', () => {
+                el.dropzone.classList.remove('dragover');
+            });
+
+            el.dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                el.dropzone.classList.remove('dragover');
+                if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+            });
+
+            // Paste support
+            window.addEventListener('paste', (e) => {
+                const items = e.clipboardData?.items;
+                if (!items) return;
+                const files = [];
+                for (const item of items) {
+                    if (item.type.startsWith('image/')) {
+                        const f = item.getAsFile();
+                        if (f) files.push(f);
+                    }
+                }
+                if (files.length) handleFiles(files);
+            });
+
+            // Slider & Presets
+            el.qualitySlider.addEventListener('input', (e) => {
+                const q = Number(e.target.value);
+                el.qualityVal.textContent = `${q}%`;
+                clearTimeout(sliderTimer);
+                sliderTimer = setTimeout(() => recompressActive(q), 45);
+            });
+
+            document.querySelectorAll('.secondary-button[data-q]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const q = Number(btn.dataset.q);
+                    el.qualitySlider.value = q;
+                    recompressActive(q);
+                });
+            });
+
+            el.autoFitBtn.addEventListener('click', autoFitActive);
+
+            el.filenameInput.addEventListener('input', (e) => {
+                const item = state.items[state.activeIndex];
+                if (!item) return;
+                let val = e.target.value.trim();
+                if (val && !val.toLowerCase().endsWith('.webp')) {
+                    val += '.webp';
+                }
+                item.outName = val || toWebpFilename(item.file.name);
+                renderQueue();
+            });
+
+            // Download buttons
+            el.downloadBtn.addEventListener('click', () => {
+                const item = state.items[state.activeIndex];
+                if (item) triggerDownload(item.outUrl, item.outName);
+            });
+
+            el.downloadAllBtn.addEventListener('click', async () => {
+                if (!state.items.length) return;
+                el.downloadAllBtn.disabled = true;
+                try {
+                    const zipBlob = await buildZipBlob(state.items);
+                    const zipUrl = URL.createObjectURL(zipBlob);
+                    triggerDownload(zipUrl, 'ecatalog-webp-images.zip');
+                    setTimeout(() => URL.revokeObjectURL(zipUrl), 1000);
+                } finally {
+                    el.downloadAllBtn.disabled = false;
+                }
+            });
+
+            // View Mode & Zoom
+            el.viewModeGroup.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-mode]');
+                if (!btn) return;
+                state.viewMode = btn.dataset.mode;
+                el.viewModeGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+
+                el.splitView.classList.toggle('hidden', state.viewMode !== 'split');
+                el.afterView.classList.toggle('hidden', state.viewMode !== 'after');
+                el.sbsView.classList.toggle('hidden', state.viewMode !== 'sbs');
+            });
+
+            el.zoomGroup.addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-zoom]');
+                if (!btn) return;
+                state.zoom = btn.dataset.zoom;
+                el.zoomGroup.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+
+                const is100 = state.zoom === '100';
+                el.splitView.classList.toggle('zoom-100', is100);
+                el.afterView.classList.toggle('zoom-100', is100);
+            });
+
+            // Split Divider Drag
+            let draggingSplit = false;
+            function updateSplit(clientX) {
+                const rect = el.splitView.getBoundingClientRect();
+                if (!rect.width) return;
+                const pct = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+                el.splitBeforeClip.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+                el.splitDivider.style.left = `${pct}%`;
+            }
+
+            el.splitDivider.addEventListener('pointerdown', (e) => {
+                draggingSplit = true;
+                el.splitDivider.setPointerCapture(e.pointerId);
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (draggingSplit) updateSplit(e.clientX);
+            });
+
+            window.addEventListener('pointerup', () => {
+                draggingSplit = false;
+            });
+        })();
+    </script>
+</body>
+
+</html>
